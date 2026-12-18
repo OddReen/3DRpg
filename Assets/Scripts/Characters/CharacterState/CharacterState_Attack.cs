@@ -18,11 +18,25 @@ public class CharacterState_Attack : CharacterState
     public override void Enter(CharacterBehaviour InBehaviour)
     {
         base.Enter(InBehaviour);
+
         InBehaviour.transform.LookAt(target.transform, Vector3.up);
-        InBehaviour.animator.CrossFade("Attack_Sword", .1f);
+
+        switch (InBehaviour.movementStance)
+        {
+            case CharacterBehaviour.MovementStance.Movement_Default:
+                break;
+            case CharacterBehaviour.MovementStance.Movement_Punch:
+                InBehaviour.animator.CrossFade("Attack_Punch", .1f);
+                break;
+            case CharacterBehaviour.MovementStance.Movement_Weapon:
+                InBehaviour.animator.CrossFade("Attack_Sword", .1f);
+                break;
+            default:
+                break;
+        }
         InBehaviour.animator.Update(0.0f);
 
-        localHitTime = .50f;
+        localHitTime = .5f;
         globalHitTime = Time.time + localHitTime;
     }
 
@@ -31,15 +45,22 @@ public class CharacterState_Attack : CharacterState
         base.Update(InBehaviour);
 
         AnimatorStateInfo stateInfo = InBehaviour.animator.GetCurrentAnimatorStateInfo(0);
-        if (stateInfo.IsName("Attack_Sword") && stateInfo.normalizedTime >= 1f)
+
+        if (InBehaviour.animator.IsInTransition(0))
         {
-            InBehaviour.ChangeState(new CharacterState_Idle());
+            stateInfo = InBehaviour.animator.GetNextAnimatorStateInfo(0);
         }
 
-        if (Time.time >= globalHitTime && !hasHit)
+        if (stateInfo.normalizedTime >= .99f)
+        {
+            InBehaviour.ChangeState(new CharacterState_Idle());
+            return;
+        }
+
+        if (!hasHit && Time.time >= globalHitTime)
         {
             hasHit = true;
-            target.GetComponent<HealthSystem>().Damage(30.0f);
+            target.GetComponent<HealthSystem>().Damage(30f);
         }
     }
 

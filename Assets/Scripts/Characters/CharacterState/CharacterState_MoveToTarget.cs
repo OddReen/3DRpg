@@ -8,7 +8,11 @@ public class CharacterState_MoveToTarget : CharacterState
 
     public CharacterState_MoveToTarget(Transform InTarget, float InStoppingDistance, CharacterState InBehaviourOnArrival)
     {
-        name = "MoveToTarget";
+        if (InBehaviourOnArrival != null)
+        {
+            name = InBehaviourOnArrival.name;
+        }
+        //name = "MoveToTarget";
         target = InTarget;
         stoppingDistance = InStoppingDistance;
         behaviourOnArrival = InBehaviourOnArrival;

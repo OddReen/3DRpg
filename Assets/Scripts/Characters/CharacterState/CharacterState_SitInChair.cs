@@ -2,11 +2,11 @@ using UnityEngine;
 
 public class CharacterState_SitInChair : CharacterState
 {
-    Structure_Chair target;
+    Interactable_Chair target;
 
-    public CharacterState_SitInChair(Structure_Chair InTarget)
+    public CharacterState_SitInChair(Interactable_Chair InTarget)
     {
-        name = "SitInChair";
+        name = "Sit";
         target = InTarget;
     }
 

@@ -1,8 +1,13 @@
 using UnityEngine;
 
-public abstract class Item : InteractionObject
+public abstract class Item : InteractableObject
 {
-    public virtual void ExecuteAction()
+    private Collider collider;
+    private void Awake()
+    {
+        collider = GetComponent<Collider>();
+    }
+    public virtual void GrabItem()
     {
 
     }

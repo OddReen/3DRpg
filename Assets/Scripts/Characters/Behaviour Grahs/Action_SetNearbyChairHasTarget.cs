@@ -11,25 +11,16 @@ using Action = Unity.Behavior.Action;
 public partial class Action_SetNearbyChairHasTarget : Action
 {
     [SerializeReference] public BlackboardVariable<CharacterBehaviour> Agent;
-    [SerializeReference] public BlackboardVariable<Structure_Chair> Target;
+    [SerializeReference] public BlackboardVariable<Interactable_Chair> Target;
 
     protected override Status OnStart()
     {
-        Structure[] structures = GameManager.instance.structures.ToArray();
-        List<Structure_Chair> chairs = new List<Structure_Chair>();
-
-        for (int i = 0; i < structures.Length; i++)
-        {
-            if (structures[i] is Structure_Chair structure_Chair)
-            {
-                chairs.Add(structure_Chair);
-            }
-        }
+        List<Interactable_Chair> chairs = GameManager.instance.chairs;
 
         if (chairs.Count == 0)
             return Status.Failure;
 
-        Structure_Chair chair = null;
+        Interactable_Chair chair = null;
         float minDist = float.MaxValue;
         for (int i = 0; i < chairs.Count; i++)
         {

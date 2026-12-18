@@ -1,13 +1,13 @@
+using Unity.Behavior;
 using UnityEngine;
 
 public class CharacterBehaviour_NPC : CharacterBehaviour
 {
-    [Header("Follow")]
-    public float followMaxDistance;
-    public float followStoppingDistance;
+    public BehaviorGraphAgent behaviorGraphAgent;
 
     void Start()
     {
+        behaviorGraphAgent = GetComponent<BehaviorGraphAgent>();
         //ChangeState(new CharacterState_MoveToTarget(GameObject.FindGameObjectWithTag("Player").transform, 1.0f, new CharacterState_Attack(GameObject.FindGameObjectWithTag("Player"))));
     }
     private void Update()

@@ -1,6 +1,7 @@
-using UnityEngine;
+using System;
 
-public abstract class CharacterState
+[Serializable]
+public class CharacterState
 {
     public string name = "";
     public virtual void Enter(CharacterBehaviour InBehaviour)

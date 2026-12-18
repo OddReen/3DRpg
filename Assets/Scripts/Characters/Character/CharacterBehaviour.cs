@@ -8,7 +8,7 @@ using UnityEngine.AI;
 {
     [SerializeField] public GameObject rightWeapon;
 
-    List<GameObject> items;
+    [SerializeField] public List<GameObject> items;
 }
 [Serializable] public class CharacterSlots
 {
@@ -22,7 +22,7 @@ using UnityEngine.AI;
     [SerializeField] public GameObject legs;
     [SerializeField] public GameObject feet;
 }
-public abstract class CharacterBehaviour : InteractionObject
+public abstract class CharacterBehaviour : InteractableObject
 {
     [Header("Character Data")]
     [SerializeField] public CharacterSlots characterSlots;
@@ -34,51 +34,77 @@ public abstract class CharacterBehaviour : InteractionObject
     public TextMeshProUGUI currentTextState;
 
     [Header("Movement")]
+    public float currentSpeed = 1f;
     public float walkSpeed = 1f;
-    public float runSpeed = 1f;
-    public float speedMultiplier = 1f;
+    public float sprintSpeed = 1f;
     public float animationSmoothSpeed = 1f;
     public bool isSprinting = false;
-    private Vector3 currentVelocity;
     public int movementStanceIndex = 0;
     public float rotationSpeed = 2.5f;
+
+    private Vector3 currentAnimationVelocity;
 
     [Header("State")]
     public CharacterState _state;
     public GameObject interactionTarget;
 
     [Header("Holster")]
-    public bool hasWeapon = false;
-    public bool isWeaponHolstered = false;
+    public bool inCombatStance = false;
 
-    public void ChangeMovementStance(int InIndex)
+    [Header("Follow")]
+    public float followMaxDistance;
+    public float followStoppingDistance;
+
+    public override List<CharacterState> GetInteractionOptions()
     {
-        movementStanceIndex = InIndex;
+        interactionOptions = new List<CharacterState>
+        {
+            new CharacterState_MoveToTarget(transform, 1.0f, new CharacterState_Attack(gameObject)),
+            new CharacterState_Follow(transform, 1.0f, 3.0f),
+            new CharacterState_Idle()
+        };
+        return interactionOptions;
+    }
+    public enum MovementStance
+    {
+        Movement_Default,
+        Movement_Punch,
+        Movement_Weapon
+    }
+    public MovementStance movementStance;
+    public void SetMovementStance(MovementStance InMovementStance)
+    {
+        movementStance = InMovementStance;
     }
     public void PlayMovementStance()
     {
-        if (movementStanceIndex == 0)
+        switch (movementStance)
         {
-            animator.CrossFade("Movement", .1f);
-        }
-        else if (movementStanceIndex == 1)
-        {
-            animator.CrossFade("Movement_Weapon", .1f);
+            case MovementStance.Movement_Default:
+                animator.CrossFade(MovementStance.Movement_Default.ToString(), .1f);
+                break;
+            case MovementStance.Movement_Punch:
+                animator.CrossFade(MovementStance.Movement_Punch.ToString(), .1f);
+                break;
+            case MovementStance.Movement_Weapon:
+                animator.CrossFade(MovementStance.Movement_Weapon.ToString(), .1f);
+                break;
+            default:
+                break;
         }
     }
     public void ApplyAnimation(Vector3 InVelocity)
     {
-        Vector3 velocityTarget = transform.InverseTransformDirection(InVelocity / agent.speed);
+        Vector3 velocityTarget = transform.InverseTransformDirection(InVelocity).normalized;
         if (isSprinting)
         {
             velocityTarget *= 2;
         }
-        currentVelocity = Vector3.MoveTowards(currentVelocity, velocityTarget, Time.deltaTime * animationSmoothSpeed);
+        currentAnimationVelocity = Vector3.MoveTowards(currentAnimationVelocity, velocityTarget, Time.deltaTime * animationSmoothSpeed);
 
-        animator.SetFloat("VelocityY", currentVelocity.z);
-        animator.SetFloat("VelocityX", currentVelocity.x);
-
-        animator.SetFloat("VelocityMultiplier", Mathf.Max(1.0f, currentVelocity.magnitude * speedMultiplier));
+        animator.SetFloat("VelocityY", currentAnimationVelocity.z);
+        animator.SetFloat("VelocityX", currentAnimationVelocity.x);
+        animator.SetFloat("VelocityMultiplier", Mathf.Max(1.0f, velocityTarget.magnitude));
 
     }
     public bool HasArrived()
@@ -97,7 +123,7 @@ public abstract class CharacterBehaviour : InteractionObject
     public void RotateToMoveDirectionSmoothed(Vector3 InDirection)
     {
         Vector3 lookAtTarget = new Vector3(InDirection.x, 0f, InDirection.z).normalized;
-        Vector3 lookAt = Vector3.RotateTowards(agent.transform.forward, lookAtTarget, Time.deltaTime * rotationSpeed, 0.0f); 
+        Vector3 lookAt = Vector3.RotateTowards(agent.transform.forward, lookAtTarget, Time.deltaTime * rotationSpeed, 0.0f);
 
         gameObject.transform.LookAt(transform.position + lookAt);
     }

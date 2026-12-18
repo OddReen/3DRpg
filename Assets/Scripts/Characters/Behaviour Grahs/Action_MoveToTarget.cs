@@ -1,8 +1,9 @@
 using System;
 using Unity.Behavior;
-using UnityEngine;
-using Action = Unity.Behavior.Action;
 using Unity.Properties;
+using UnityEngine;
+using UnityEngine.AI;
+using Action = Unity.Behavior.Action;
 
 [Serializable, GeneratePropertyBag]
 [NodeDescription(name: "MoveToTarget", story: "Move To Target", category: "Action", id: "62233eacacbcb92a003340170ea1be86")]
@@ -24,13 +25,23 @@ public partial class Action_MoveToTarget : Action
 
     protected override Status OnUpdate()
     {
-        Agent.Value.RotateToMoveDirectionSmoothed(Agent.Value.agent.velocity.normalized);
+        if (Agent.Value.agent.pathPending)
+            return Status.Running;
 
-        Agent.Value.agent.SetDestination(Target.Value.transform.position);
-
-        if (Agent.Value.HasArrived())
+        if (Agent.Value.agent.pathStatus == NavMeshPathStatus.PathComplete)
         {
-            return Status.Success;
+            Agent.Value.RotateToMoveDirectionSmoothed(Agent.Value.agent.velocity.normalized);
+
+            Agent.Value.agent.SetDestination(Target.Value.transform.position);
+
+            if (Agent.Value.HasArrived())
+            {
+                return Status.Success;
+            }
+        }
+        else
+        {
+            return Status.Failure;
         }
         return Status.Running;
     }

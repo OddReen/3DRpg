@@ -1,5 +1,4 @@
 using Unity.Cinemachine;
-using UnityEditor;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.InputSystem;
@@ -50,8 +49,7 @@ public class CameraBehaviour_Orbit : CameraBehaviour
         InBehaviour.cameraData.target = InBehaviour.transform;
 
         var trackerSettings = _cinemachineFollow.TrackerSettings;
-        trackerSettings.BindingMode =
-            Unity.Cinemachine.TargetTracking.BindingMode.WorldSpace;
+        trackerSettings.BindingMode = Unity.Cinemachine.TargetTracking.BindingMode.WorldSpace;
         trackerSettings.RotationDamping = Vector3.one * InBehaviour.cameraData.followDamping;
         trackerSettings.PositionDamping = Vector3.one * InBehaviour.cameraData.followDamping;
         _cinemachineFollow.TrackerSettings = trackerSettings;
@@ -109,38 +107,16 @@ public class CameraBehaviour_Orbit : CameraBehaviour
 
         float deltaTime = Time.deltaTime;
 
-        // Smooth rotation
-        currentYaw = Mathf.SmoothDampAngle(
-            currentYaw, yaw, ref yawVelocity,
-            InBehaviour.cameraData.rotationSmoothTime,
-            Mathf.Infinity, deltaTime);
+        currentYaw = Mathf.SmoothDampAngle(currentYaw, yaw, ref yawVelocity, InBehaviour.cameraData.rotationSmoothTime, Mathf.Infinity, deltaTime);
+        currentPitch = Mathf.SmoothDamp(currentPitch, pitch, ref pitchVelocity, InBehaviour.cameraData.rotationSmoothTime, Mathf.Infinity, deltaTime);
+        currentDistance = Mathf.SmoothDamp(currentDistance, targetDistance, ref distanceVelocity, InBehaviour.cameraData.zoomSmoothTime, Mathf.Infinity, deltaTime);
 
-        currentPitch = Mathf.SmoothDamp(
-            currentPitch, pitch, ref pitchVelocity,
-            InBehaviour.cameraData.rotationSmoothTime,
-            Mathf.Infinity, deltaTime);
-
-        // Smooth zoom
-        currentDistance = Mathf.SmoothDamp(
-            currentDistance, targetDistance, ref distanceVelocity,
-            InBehaviour.cameraData.zoomSmoothTime,
-            Mathf.Infinity, deltaTime);
-
-        // Update pivot position
         orbitTarget.position = focusGroundPosition + InBehaviour.cameraData.focusOffset;
 
-        // Calculate camera offset
         float pitchRadians = currentPitch * Mathf.Deg2Rad;
 
-        Vector3 offset = new Vector3(
-            0f,
-            Mathf.Sin(pitchRadians) * currentDistance,
-            -Mathf.Cos(pitchRadians) * currentDistance
-        );
-
-        // Apply yaw directly to the offset
-        _cinemachineFollow.FollowOffset =
-            Quaternion.Euler(0f, currentYaw, 0f) * offset;
+        Vector3 offset = new Vector3(0f, Mathf.Sin(pitchRadians) * currentDistance, -Mathf.Cos(pitchRadians) * currentDistance);
+        _cinemachineFollow.FollowOffset = Quaternion.Euler(0f, currentYaw, 0f) * offset;
     }
     public override void Exit(CharacterBehaviour_Player InBehaviour)
     {
@@ -159,7 +135,7 @@ public class CameraBehaviour_Orbit : CameraBehaviour
             return;
         }
 
-        if (mouse.rightButton.isPressed || mouse.middleButton.isPressed)
+        if (mouse.middleButton.isPressed)
         {
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;

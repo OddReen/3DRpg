@@ -47,6 +47,7 @@ public class CharacterBehaviour_Player : CharacterBehaviour
 
     [Header("References")]
     public LayerMask groundMask;
+    public LayerMask InteractableMask;
     public float rayDistance = 500f;
     public float navMeshSampleDistance = 2f;
 
@@ -70,27 +71,68 @@ public class CharacterBehaviour_Player : CharacterBehaviour
     }
     void Update()
     {
-        //SwitchController();
-        DrawWeapon();
-        TriggerAttack();
+        UpdateSprint();
+        InitCombat();
         playerController?.Update(this);
         cameraBehaviour?.Update(this);
         _state?.Update(this);
         ApplyAnimation(agent.velocity);
     }
+
+    private void UpdateSprint()
+    {
+        if (Keyboard.current.capsLockKey.wasPressedThisFrame)
+        {
+            isSprinting = !isSprinting;
+            if (isSprinting)
+            {
+                currentSpeed = sprintSpeed;
+            }
+            else
+            {
+                currentSpeed = walkSpeed;
+            }
+            agent.speed = currentSpeed;
+        }
+    }
+
     private void LateUpdate()
     {
         cameraBehaviour?.LateUpdate(this);
     }
 
-    public void DrawWeapon()
+    public void InitCombat()
     {
         if (Keyboard.current.rKey.wasPressedThisFrame)
         {
-            if (hasWeapon)
+            bool hasWeapon = inventory.rightWeapon != null;
+            if (inCombatStance)
             {
-                ChangeState(new CharacterState_Holster(inventory.rightWeapon));
+                inCombatStance = false;
+                if (hasWeapon)
+                {
+                    SetMovementStance(MovementStance.Movement_Default);
+                    ChangeState(new CharacterState_SheatheToggle(true, inventory.rightWeapon));
+                }
+                else
+                {
+                    SetMovementStance(MovementStance.Movement_Default);
+                }
             }
+            else
+            {
+                inCombatStance = true;
+                if (hasWeapon)
+                {
+                    SetMovementStance(MovementStance.Movement_Weapon);
+                    ChangeState(new CharacterState_SheatheToggle(false, inventory.rightWeapon));
+                }
+                else
+                {
+                    SetMovementStance(MovementStance.Movement_Punch);
+                }
+            }
+            PlayMovementStance();
         }
     }
 
@@ -109,14 +151,6 @@ public class CharacterBehaviour_Player : CharacterBehaviour
                 isThirdPerson = true;
                 ChangeController(new PlayerController_Mouse());
             }
-        }
-    }
-
-    public void TriggerAttack()
-    {
-        if (Keyboard.current.fKey.wasPressedThisFrame)
-        {
-            ChangeState(new CharacterState_MoveToTarget(GameObject.FindGameObjectWithTag("NPC").transform, 1.0f, new CharacterState_Attack(GameObject.FindGameObjectWithTag("NPC"))));
         }
     }
 

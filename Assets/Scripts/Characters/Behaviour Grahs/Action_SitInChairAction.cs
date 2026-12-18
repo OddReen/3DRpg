@@ -9,10 +9,10 @@ using Action = Unity.Behavior.Action;
 public partial class Action_SitInChairAction : Action
 {
     [SerializeReference] public BlackboardVariable<CharacterBehaviour> Agent;
-    [SerializeReference] public BlackboardVariable<Structure_Chair> Target;
+    [SerializeReference] public BlackboardVariable<Interactable_Chair> Target;
 
     private CharacterBehaviour sittingAgent;
-    private Structure_Chair occupiedChair;
+    private Interactable_Chair occupiedChair;
     private bool wasSat;
 
     protected override Status OnStart()
@@ -28,14 +28,10 @@ public partial class Action_SitInChairAction : Action
         if (occupiedChair.ocuppied)
             return Status.Failure;
 
-        // Reserve chair
         occupiedChair.ocuppied = true;
         wasSat = true;
-
-        // Disable navigation
         sittingAgent.agent.enabled = false;
 
-        // Sit
         sittingAgent.animator.CrossFade("SatInChair", .1f);
 
         Vector3 rotate = new Vector3( 0f, occupiedChair.transform.rotation.eulerAngles.y, 0f );
@@ -57,15 +53,12 @@ public partial class Action_SitInChairAction : Action
 
         wasSat = false;
 
-        // Release chair
         if (occupiedChair != null)
             occupiedChair.ocuppied = false;
 
-        // Re-enable navigation
         if (sittingAgent != null && sittingAgent.agent != null)
             sittingAgent.agent.enabled = true;
 
-        // Play your standing/idle animation here.
         sittingAgent.PlayMovementStance();
     }
 }
