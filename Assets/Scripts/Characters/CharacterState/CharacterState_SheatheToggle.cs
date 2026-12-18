@@ -2,10 +2,10 @@ using UnityEngine;
 
 public class CharacterState_SheatheToggle : CharacterState
 {
-    private GameObject target;
+    private Item target;
     private bool sheathe;
 
-    public CharacterState_SheatheToggle(bool InSheathe, GameObject InTarget)
+    public CharacterState_SheatheToggle(bool InSheathe, Item InTarget)
     {
         name = "SheatheToggle";
 

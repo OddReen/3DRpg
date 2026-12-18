@@ -6,21 +6,15 @@ using UnityEngine.AI;
 
 [Serializable] public class Inventory
 {
-    [SerializeField] public GameObject rightWeapon;
+    [SerializeField] public Item rightWeapon;
 
-    [SerializeField] public List<GameObject> items;
+    [SerializeField] public List<Item> items;
 }
 [Serializable] public class CharacterSlots
 {
     [SerializeField] public Transform leftHandSlot;
     [SerializeField] public Transform rightHandSlot;
     [SerializeField] public Transform holsterSlot;
-
-    [SerializeField] public GameObject head;
-    [SerializeField] public GameObject torso;
-    [SerializeField] public GameObject arms;
-    [SerializeField] public GameObject legs;
-    [SerializeField] public GameObject feet;
 }
 public abstract class CharacterBehaviour : InteractableObject
 {

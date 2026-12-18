@@ -8,7 +8,7 @@ public class Item_Weapon : Item
     {
         interactionOptions = new List<CharacterState>
         {
-            new CharacterState_MoveToTarget(transform, 1.0f, new CharacterState_SheatheToggle(true, gameObject))
+            new CharacterState_MoveToTarget(transform, 1.0f, new CharacterState_SheatheToggle(true, this))
         };
         return interactionOptions;
     }
