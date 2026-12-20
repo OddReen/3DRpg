@@ -71,6 +71,10 @@ public class CharacterBehaviour_Player : CharacterBehaviour
     }
     void Update()
     {
+        if (healthSystem.isDead)
+        {
+            return;
+        }
         UpdateSprint();
         InitCombat();
         playerController?.Update(this);

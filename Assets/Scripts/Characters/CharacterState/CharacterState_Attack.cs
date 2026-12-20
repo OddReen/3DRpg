@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using Unity.Behavior;
 using UnityEngine;
 
 public class CharacterState_Attack : CharacterState
@@ -60,7 +62,30 @@ public class CharacterState_Attack : CharacterState
         if (!hasHit && Time.time >= globalHitTime)
         {
             hasHit = true;
-            target.GetComponent<HealthSystem>().Damage(30f);
+            if (target.TryGetComponent<CharacterBehaviour>(out CharacterBehaviour characterBehaviour))
+            {
+                characterBehaviour.healthSystem.Damage(30.0f);
+                if (characterBehaviour is CharacterBehaviour_NPC characterBehaviour_NPC)
+                {
+                    characterBehaviour_NPC.behaviorGraphAgent.GetVariable<List<GameObject>>("HostileList", out BlackboardVariable<List<GameObject>> hostileList);
+
+                    bool isInHostileList = false;
+                    foreach (var item in hostileList.Value)
+                    {
+                        if (item.Equals(InBehaviour))
+                        {
+                            isInHostileList = true;
+                            break;
+                        }
+                    }
+                    if (!isInHostileList)
+                    {
+                        hostileList.Value.Add(InBehaviour.gameObject);
+                        characterBehaviour_NPC.behaviorGraphAgent.SetVariableValue<List<GameObject>>("HostileList", hostileList);
+                    }
+                    characterBehaviour_NPC.behaviorGraphAgent.Restart();
+                }
+            }
         }
     }
 

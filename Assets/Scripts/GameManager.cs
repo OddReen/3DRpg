@@ -16,6 +16,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] public GameObject interactionOptionsUI;
     [SerializeField] public GameObject inventoryUI;
 
+    [SerializeField] public List<GameObject> npcs = new List<GameObject>();
     [SerializeField] public List<Wall> walls = new List<Wall>();
     [SerializeField] public List<Floor> floors = new List<Floor>();
     [SerializeField] public List<Interactable_Chair> chairs = new List<Interactable_Chair>();
@@ -29,6 +30,7 @@ public class GameManager : MonoBehaviour
     {
         instance = this;
 
+        npcs.AddRange(FindObjectsByType<CharacterBehaviour_NPC>(FindObjectsSortMode.None).Select(npc => npc.gameObject));
         walls.AddRange(FindObjectsByType<Wall>(FindObjectsSortMode.None));
         floors.AddRange(FindObjectsByType<Floor>(FindObjectsSortMode.None));
         chairs.AddRange(FindObjectsByType<Interactable_Chair>(FindObjectsSortMode.None));
@@ -72,14 +74,10 @@ public class GameManager : MonoBehaviour
 
             float cameraY = GameManager.instance.camera.transform.position.y;
 
-            bool enableFloor = cameraOrbitY < floorY;
+            bool enableFloor = cameraOrbitY < floorY && cameraY > floorY -.1f;
 
             floor.GetComponent<Floor>().SetVisual(enableFloor);
         }
-    }
-    private void InitInteractionUI()
-    {
-
     }
 
     private static void TimeScaleController()

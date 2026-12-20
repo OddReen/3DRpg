@@ -1,3 +1,5 @@
+using NUnit.Framework;
+using System.Collections.Generic;
 using Unity.Behavior;
 using UnityEngine;
 
@@ -8,11 +10,10 @@ public class CharacterBehaviour_NPC : CharacterBehaviour
     void Start()
     {
         behaviorGraphAgent = GetComponent<BehaviorGraphAgent>();
-        //ChangeState(new CharacterState_MoveToTarget(GameObject.FindGameObjectWithTag("Player").transform, 1.0f, new CharacterState_Attack(GameObject.FindGameObjectWithTag("Player"))));
+        behaviorGraphAgent.SetVariableValue<List<GameObject>>("HostileList", GameManager.instance.npcs);
     }
     private void Update()
     {
-        //_state?.Update(this);
         ApplyAnimation(agent.velocity);
     }
 }

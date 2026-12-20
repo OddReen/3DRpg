@@ -21,6 +21,7 @@ public class CharacterState_MoveToTarget : CharacterState
     public override void Enter(CharacterBehaviour InBehaviour)
     {
         base.Enter(InBehaviour);
+        GameManager.instance.destinationHighlight.SetActive(true);
         InBehaviour.PlayMovementStance();
         InBehaviour.agent.stoppingDistance = stoppingDistance;
         InBehaviour.agent.SetDestination(target.position);
@@ -45,5 +46,6 @@ public class CharacterState_MoveToTarget : CharacterState
     public override void Exit(CharacterBehaviour InBehaviour)
     {
         base.Enter(InBehaviour);
+        GameManager.instance.destinationHighlight.SetActive(false);
     }
 }

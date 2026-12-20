@@ -22,13 +22,17 @@ public partial class Action_SetClosestAsTarget : Action
 
         GameObject chair = null;
         float minDist = float.MaxValue;
-        for (int i = 0; i < potentialTargetList.Count; i++)
+        foreach (var item in potentialTargetList)
         {
-            float newDist = Vector3.Distance(Agent.Value.transform.position, potentialTargetList[i].transform.position);
+            if (item.Equals(Agent.Value.gameObject))
+            {
+                continue;
+            }
+            float newDist = Vector3.Distance(Agent.Value.transform.position, item.transform.position);
             if (newDist < minDist)
             {
                 minDist = newDist;
-                chair = potentialTargetList[i];
+                chair = item;
             }
         }
 

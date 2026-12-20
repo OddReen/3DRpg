@@ -23,6 +23,7 @@ public abstract class CharacterBehaviour : InteractableObject
     [SerializeField] public Inventory inventory;
 
     [Header("References")]
+    public HealthSystem healthSystem;
     public Animator animator;
     public NavMeshAgent agent;
     public TextMeshProUGUI currentTextState;
@@ -48,6 +49,12 @@ public abstract class CharacterBehaviour : InteractableObject
     [Header("Follow")]
     public float followMaxDistance;
     public float followStoppingDistance;
+
+    public void Awake()
+    {
+        healthSystem = GetComponent<HealthSystem>();
+        agent = GetComponent<NavMeshAgent>();
+    }
 
     public override List<CharacterState> GetInteractionOptions()
     {
@@ -98,7 +105,6 @@ public abstract class CharacterBehaviour : InteractableObject
 
         animator.SetFloat("VelocityY", currentAnimationVelocity.z);
         animator.SetFloat("VelocityX", currentAnimationVelocity.x);
-        animator.SetFloat("VelocityMultiplier", Mathf.Max(1.0f, velocityTarget.magnitude));
 
     }
     public bool HasArrived()
