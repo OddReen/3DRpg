@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using TMPro;
-using Unity.Behavior;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.EventSystems;
@@ -24,14 +23,16 @@ public class PlayerController_Mouse : PlayerController
 
         Ray ray = Camera.main.ScreenPointToRay(Mouse.current.position.ReadValue());
 
-        // Environment
+        bool lmbThisFrame = Mouse.current.leftButton.wasPressedThisFrame;
+        bool rmbThisFrame = Mouse.current.rightButton.wasPressedThisFrame;
+
         if (Physics.Raycast(ray, out RaycastHit hit, InBehaviour.rayDistance, InBehaviour.groundMask, QueryTriggerInteraction.Ignore) && EventSystem.current && !EventSystem.current.IsPointerOverGameObject())
         {
             if (hit.collider.TryGetComponent<InteractableObject>(out InteractableObject hitBehaviour))
             {
                 GameManager.instance.hoverHighlight.transform.position = hit.point + Vector3.up * .1f;
                 // Mouse Pressed This Frame
-                if (Mouse.current.leftButton.wasPressedThisFrame)
+                if (lmbThisFrame)
                 {
                     ExitOptions();
                     if (NavMesh.SamplePosition(hit.point, out NavMeshHit navHit, InBehaviour.navMeshSampleDistance, InBehaviour.agent.areaMask))
@@ -57,7 +58,7 @@ public class PlayerController_Mouse : PlayerController
             }
             else if (NavMesh.SamplePosition(hit.point, out NavMeshHit navHit, InBehaviour.navMeshSampleDistance, InBehaviour.agent.areaMask))
             {
-                if (Mouse.current.leftButton.wasPressedThisFrame)
+                if (lmbThisFrame)
                 {
                     ExitOptions();
                     GameManager.instance.destinationHighlight.transform.position = navHit.position + Vector3.up * .1f;
@@ -73,13 +74,13 @@ public class PlayerController_Mouse : PlayerController
                 }
             }
         }
-
-        // Interactables
         if (Physics.Raycast(ray, out hit, InBehaviour.rayDistance, InBehaviour.InteractableMask, QueryTriggerInteraction.Ignore))
         {
             if (hit.collider.TryGetComponent<InteractableObject>(out InteractableObject hitBehaviour))
             {
-                if (Mouse.current.rightButton.wasPressedThisFrame)
+                // Here highlight the interactable object
+
+                if (rmbThisFrame)
                 {
                     ExitOptions();
                     EnterOptions(InBehaviour, hit, hitBehaviour);
@@ -122,30 +123,6 @@ public class PlayerController_Mouse : PlayerController
         {
             GameManager.instance.interactionOptionsUI.SetActive(false);
         }
-    }
-    public void Attack(CharacterBehaviour_Player InBehaviour, CharacterBehaviour_NPC hitBehaviour)
-    {
-        BlackboardVariable<List<GameObject>> hostileList;
-        hitBehaviour.behaviorGraphAgent.GetVariable<List<GameObject>>("Hostiles", out hostileList);
-        hostileList.Value.Add(InBehaviour.gameObject);
-        hitBehaviour.behaviorGraphAgent.SetVariableValue<List<GameObject>>("Hostiles", hostileList);
-        hitBehaviour.behaviorGraphAgent.SetVariableValue<bool>("IsHostile", true);
-        hitBehaviour.behaviorGraphAgent.Restart();
-    }
-    public void Follow(CharacterBehaviour_Player InBehaviour, CharacterBehaviour_NPC hitBehaviour)
-    {
-        hitBehaviour.behaviorGraphAgent.GetVariable<bool>("IsFollowing", out BlackboardVariable<bool> isFollowing);
-        if (!isFollowing.Value)
-        {
-            hitBehaviour.behaviorGraphAgent.SetVariableValue<GameObject>("Following Target", InBehaviour.gameObject);
-            hitBehaviour.behaviorGraphAgent.SetVariableValue<bool>("IsFollowing", true);
-        }
-        else
-        {
-            hitBehaviour.behaviorGraphAgent.SetVariableValue<GameObject>("Following Target", null);
-            hitBehaviour.behaviorGraphAgent.SetVariableValue<bool>("IsFollowing", false);
-        }
-        hitBehaviour.behaviorGraphAgent.Restart();
     }
     public override void Exit(CharacterBehaviour_Player InBehaviour)
     {

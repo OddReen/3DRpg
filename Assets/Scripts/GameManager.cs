@@ -1,12 +1,16 @@
 using System.Collections.Generic;
 using System.Linq;
+using Unity.AppUI.UI;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour
 {
     public static GameManager instance;
+
+    [SerializeField] public CharacterSpawner spawner;
 
     [SerializeField] public GameObject socialButton;
 
@@ -15,8 +19,13 @@ public class GameManager : MonoBehaviour
     [SerializeField] public GameObject rotationHighlight;
     [SerializeField] public GameObject interactionOptionsUI;
     [SerializeField] public GameObject inventoryUI;
+    [SerializeField] public Image bloodUI;
+    [SerializeField] public Image staminaUI;
+    [SerializeField] public Image restUI;
+    [SerializeField] public Image foodUI;
+    [SerializeField] public Image stressUI;
 
-    [SerializeField] public List<GameObject> npcs = new List<GameObject>();
+    [SerializeField] public List<CharacterBehaviour> npcs = new List<CharacterBehaviour>();
     [SerializeField] public List<Wall> walls = new List<Wall>();
     [SerializeField] public List<Floor> floors = new List<Floor>();
     [SerializeField] public List<Interactable_Chair> chairs = new List<Interactable_Chair>();
@@ -30,7 +39,10 @@ public class GameManager : MonoBehaviour
     {
         instance = this;
 
-        npcs.AddRange(FindObjectsByType<CharacterBehaviour_NPC>(FindObjectsSortMode.None).Select(npc => npc.gameObject));
+        player = spawner.SpawnPlayer();
+        spawner.SpawnNPCs();
+
+        npcs.AddRange(FindObjectsByType<CharacterBehaviour>(FindObjectsSortMode.None));
         walls.AddRange(FindObjectsByType<Wall>(FindObjectsSortMode.None));
         floors.AddRange(FindObjectsByType<Floor>(FindObjectsSortMode.None));
         chairs.AddRange(FindObjectsByType<Interactable_Chair>(FindObjectsSortMode.None));

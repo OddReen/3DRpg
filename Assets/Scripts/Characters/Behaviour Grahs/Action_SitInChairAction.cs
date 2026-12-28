@@ -5,10 +5,10 @@ using UnityEngine;
 using Action = Unity.Behavior.Action;
 
 [Serializable, GeneratePropertyBag]
-[NodeDescription(name: "Action_SitInChair", story: "Sit In Chair", category: "Action", id: "3a5cf4bc7bf0571af50b847c084a8116")]
+[NodeDescription(name: "Action_SitInChair", story: "[Self] Sits In Chair", category: "Action", id: "3a5cf4bc7bf0571af50b847c084a8116")]
 public partial class Action_SitInChairAction : Action
 {
-    [SerializeReference] public BlackboardVariable<CharacterBehaviour> Agent;
+    [SerializeReference] public BlackboardVariable<CharacterBehaviour> Self;
     [SerializeReference] public BlackboardVariable<Interactable_Chair> Target;
 
     private CharacterBehaviour sittingAgent;
@@ -19,7 +19,7 @@ public partial class Action_SitInChairAction : Action
     {
         wasSat = false;
 
-        sittingAgent = Agent.Value;
+        sittingAgent = Self.Value;
         occupiedChair = Target.Value;
 
         if (sittingAgent == null || occupiedChair == null)

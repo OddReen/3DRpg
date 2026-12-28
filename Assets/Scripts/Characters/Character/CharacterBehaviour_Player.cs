@@ -66,12 +66,19 @@ public class CharacterBehaviour_Player : CharacterBehaviour
     void Start()
     {
         isThirdPerson = false;
+        characterStats.healthUI = GameManager.instance.bloodUI;
+        characterStats.staminaUI = GameManager.instance.staminaUI;
+        characterStats.stressUI = GameManager.instance.stressUI;
+        characterStats.restUI = GameManager.instance.restUI;
+        characterStats.foodUI = GameManager.instance.foodUI;
+
         ChangeController(new PlayerController_Mouse());
         ChangeCamera(new CameraBehaviour_Orbit());
     }
     void Update()
     {
-        if (healthSystem.isDead)
+        base.Update();
+        if (characterStats.isDead)
         {
             return;
         }

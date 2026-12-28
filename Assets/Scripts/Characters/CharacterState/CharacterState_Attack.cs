@@ -64,7 +64,8 @@ public class CharacterState_Attack : CharacterState
             hasHit = true;
             if (target.TryGetComponent<CharacterBehaviour>(out CharacterBehaviour characterBehaviour))
             {
-                characterBehaviour.healthSystem.Damage(30.0f);
+                InBehaviour.characterStats.Stamina(InBehaviour, -30.0f);
+                characterBehaviour.characterStats.Blood(characterBehaviour, -30.0f);
                 if (characterBehaviour is CharacterBehaviour_NPC characterBehaviour_NPC)
                 {
                     characterBehaviour_NPC.behaviorGraphAgent.GetVariable<List<GameObject>>("HostileList", out BlackboardVariable<List<GameObject>> hostileList);

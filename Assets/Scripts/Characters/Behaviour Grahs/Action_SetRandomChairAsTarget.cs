@@ -10,7 +10,6 @@ using Random = UnityEngine.Random;
 [NodeDescription(name: "Action_SetRandomChairAsTarget", story: "Set Random Chair As Target", category: "Action", id: "8807952ec0eaf05b8f6844d22422445d")]
 public partial class Action_SetRandomChairAsTarget : Action
 {
-    [SerializeReference] public BlackboardVariable<CharacterBehaviour> Agent;
     [SerializeReference] public BlackboardVariable<Interactable_Chair> Target;
     protected override Status OnStart()
     {

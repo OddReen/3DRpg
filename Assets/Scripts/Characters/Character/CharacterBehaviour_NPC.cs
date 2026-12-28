@@ -5,15 +5,9 @@ using UnityEngine;
 
 public class CharacterBehaviour_NPC : CharacterBehaviour
 {
-    public BehaviorGraphAgent behaviorGraphAgent;
-
-    void Start()
+    void Update()
     {
-        behaviorGraphAgent = GetComponent<BehaviorGraphAgent>();
-        behaviorGraphAgent.SetVariableValue<List<GameObject>>("HostileList", GameManager.instance.npcs);
-    }
-    private void Update()
-    {
+        base.Update();
         ApplyAnimation(agent.velocity);
     }
 }

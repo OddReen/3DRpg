@@ -6,11 +6,11 @@ using Unity.Properties;
 using System.Collections.Generic;
 
 [Serializable, GeneratePropertyBag]
-[NodeDescription(name: "SetClosestAsTarget", story: "Set closest as target", category: "Action", id: "8c7ee51f5a305d1e1933b7889a1ad3ac")]
+[NodeDescription(name: "SetClosestAsTarget", story: "Set closest as [Target]", category: "Action", id: "8c7ee51f5a305d1e1933b7889a1ad3ac")]
 public partial class Action_SetClosestAsTarget : Action
 {
-    [SerializeReference] public BlackboardVariable<CharacterBehaviour> Agent;
     [SerializeReference] public BlackboardVariable<GameObject> Target;
+    [SerializeReference] public BlackboardVariable<CharacterBehaviour> Agent;
     [SerializeReference] public BlackboardVariable<List<GameObject>> PotentialTargetList;
 
     protected override Status OnStart()
@@ -20,7 +20,7 @@ public partial class Action_SetClosestAsTarget : Action
         if (potentialTargetList.Count == 0)
             return Status.Failure;
 
-        GameObject chair = null;
+        GameObject target = null;
         float minDist = float.MaxValue;
         foreach (var item in potentialTargetList)
         {
@@ -32,11 +32,11 @@ public partial class Action_SetClosestAsTarget : Action
             if (newDist < minDist)
             {
                 minDist = newDist;
-                chair = item;
+                target = item;
             }
         }
 
-        Target.Value = chair;
+        Target.Value = target;
 
         return Status.Success;
     }

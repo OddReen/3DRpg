@@ -7,21 +7,25 @@ using Action = Unity.Behavior.Action;
 using Random = UnityEngine.Random;
 
 [Serializable, GeneratePropertyBag]
-[NodeDescription(name: "MoveToRandomPosition", story: "Move To Random Position", category: "Action", id: "28022a6abb38ea724f6e2d2b15e848f7")]
+[NodeDescription(name: "MoveToRandomPosition", story: "[Self] Moves To Random Position", category: "Action", id: "28022a6abb38ea724f6e2d2b15e848f7")]
 public partial class Action_MoveToRandomPosition : Action
 {
-    [SerializeReference] public BlackboardVariable<CharacterBehaviour> Agent;
+    [SerializeReference] public BlackboardVariable<CharacterBehaviour> Self;
     [SerializeReference] public BlackboardVariable<float> range;
     [SerializeReference] public BlackboardVariable<float> stoppingDistance;
 
     protected override Status OnStart()
     {
-        Agent.Value.agent.stoppingDistance = stoppingDistance;
-        Vector3 randPoint = Agent.Value.transform.position + Random.insideUnitSphere * range;
+        if (!Self.Value)
+        {
+            return Status.Failure;
+        }
+        Self.Value.agent.stoppingDistance = stoppingDistance;
+        Vector3 randPoint = Self.Value.transform.position + Random.insideUnitSphere * range;
         NavMeshHit hit;
         if (NavMesh.SamplePosition(randPoint, out hit, 1.0f, NavMesh.AllAreas))
         {
-            Agent.Value.agent.SetDestination(hit.position);
+            Self.Value.agent.SetDestination(hit.position);
         }
         else
         {
@@ -32,8 +36,8 @@ public partial class Action_MoveToRandomPosition : Action
 
     protected override Status OnUpdate()
     {
-        Agent.Value.RotateToMoveDirectionSmoothed(Agent.Value.agent.velocity.normalized);
-        if (Agent.Value.HasArrived())
+        Self.Value.RotateToMoveDirectionSmoothed(Self.Value.agent.velocity.normalized);
+        if (Self.Value.HasArrived())
         {
             return Status.Success;
         }

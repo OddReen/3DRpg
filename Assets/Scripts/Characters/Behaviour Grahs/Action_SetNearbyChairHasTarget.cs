@@ -7,10 +7,10 @@ using UnityEngine.AI;
 using Action = Unity.Behavior.Action;
 
 [Serializable, GeneratePropertyBag]
-[NodeDescription(name: "Set Nearby Chair Has Target", story: "Set Nearby Chair As Target", category: "Action", id: "a6f4b3168fb5e3f2a07276f34f41b417")]
+[NodeDescription(name: "Set Nearby Chair Has Target", story: "Set Chair Near [Self] As Target", category: "Action", id: "a6f4b3168fb5e3f2a07276f34f41b417")]
 public partial class Action_SetNearbyChairHasTarget : Action
 {
-    [SerializeReference] public BlackboardVariable<CharacterBehaviour> Agent;
+    [SerializeReference] public BlackboardVariable<CharacterBehaviour> Self;
     [SerializeReference] public BlackboardVariable<Interactable_Chair> Target;
 
     protected override Status OnStart()
@@ -26,7 +26,7 @@ public partial class Action_SetNearbyChairHasTarget : Action
         {
             if (!chairs[i].ocuppied)
             {
-                float newDist = Vector3.Distance(Agent.Value.transform.position, chairs[i].transform.position);
+                float newDist = Vector3.Distance(Self.Value.transform.position, chairs[i].transform.position);
                 if (newDist < minDist)
                 {
                     minDist = newDist;

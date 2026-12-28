@@ -6,36 +6,40 @@ using UnityEngine;
 using Action = Unity.Behavior.Action;
 
 [Serializable, GeneratePropertyBag]
-[NodeDescription(name: "AttackTarget", story: "Attack Target", category: "Action", id: "01ef1c44d4bab9f61592842e3bbca19f")]
+[NodeDescription(name: "AttackTarget", story: "[Self] Attack [Target]", category: "Action", id: "01ef1c44d4bab9f61592842e3bbca19f")]
 public partial class Action_AttackTarget : Action
 {
-    [SerializeReference] public BlackboardVariable<List<GameObject>> HostileList;
-    [SerializeReference] public BlackboardVariable<CharacterBehaviour> Agent;
+    [SerializeReference] public BlackboardVariable<List<CharacterBehaviour>> HostileList;
+    [SerializeReference] public BlackboardVariable<CharacterBehaviour> Self;
     [SerializeReference] public BlackboardVariable<CharacterBehaviour> Target;
     [SerializeReference] public BlackboardVariable<float> localHitTime;
     [SerializeReference] public float globalHitTime;
     [SerializeReference] public float animationDuration;
     [SerializeReference] public bool hasHit;
+    [SerializeReference] public float currentCooldown;
+    [SerializeReference] public BlackboardVariable<float> maxCooldown;
 
     protected override Status OnStart()
     {
         HostileList.Value = GameManager.instance.npcs;
-        Agent.Value.transform.LookAt(Target.Value.transform, Vector3.up);
+        Self.Value.transform.LookAt(Target.Value.transform, Vector3.up);
+        Self.Value.characterStats.Stamina(Self.Value, -30.0f);
+        currentCooldown = maxCooldown.Value;
 
-        switch (Agent.Value.movementStance)
+        switch (Self.Value.movementStance)
         {
             case CharacterBehaviour.MovementStance.Movement_Default:
                 break;
             case CharacterBehaviour.MovementStance.Movement_Punch:
-                Agent.Value.animator.CrossFade("Attack_Punch", .1f);
+                Self.Value.animator.CrossFade("Attack_Punch", .1f);
                 break;
             case CharacterBehaviour.MovementStance.Movement_Weapon:
-                Agent.Value.animator.CrossFade("Attack_Sword", .1f);
+                Self.Value.animator.CrossFade("Attack_Sword", .1f);
                 break;
             default:
                 break;
         }
-        Agent.Value.animator.Update(0.0f);
+        Self.Value.animator.Update(0.0f);
 
         localHitTime.Value = .5f;
         globalHitTime = Time.time + localHitTime;
@@ -44,14 +48,8 @@ public partial class Action_AttackTarget : Action
 
     protected override Status OnUpdate()
     {
-        AnimatorStateInfo stateInfo = Agent.Value.animator.GetCurrentAnimatorStateInfo(0);
-
-        if (Agent.Value.animator.IsInTransition(0))
-        {
-            stateInfo = Agent.Value.animator.GetNextAnimatorStateInfo(0);
-        }
-
-        if (stateInfo.normalizedTime >= .99f)
+        currentCooldown -= Time.deltaTime;
+        if (currentCooldown <= 0.0f)
         {
             return Status.Success;
         }
@@ -61,7 +59,7 @@ public partial class Action_AttackTarget : Action
             hasHit = true;
             if (Target.Value.TryGetComponent<CharacterBehaviour>(out CharacterBehaviour characterBehaviour))
             {
-                characterBehaviour.healthSystem.Damage(30.0f);
+                characterBehaviour.characterStats.Blood(characterBehaviour, -30.0f);
                 if (characterBehaviour is CharacterBehaviour_NPC characterBehaviour_NPC)
                 {
                     characterBehaviour_NPC.behaviorGraphAgent.GetVariable<List<GameObject>>("HostileList", out BlackboardVariable<List<GameObject>> hostileList);
@@ -69,7 +67,7 @@ public partial class Action_AttackTarget : Action
                     bool isInHostileList = false;
                     foreach (var item in hostileList.Value)
                     {
-                        if (item.Equals(Agent.Value))
+                        if (item.Equals(Self.Value))
                         {
                             isInHostileList = true;
                             break;
@@ -77,7 +75,7 @@ public partial class Action_AttackTarget : Action
                     }
                     if (!isInHostileList)
                     {
-                        hostileList.Value.Add(Agent.Value.gameObject);
+                        hostileList.Value.Add(Self.Value.gameObject);
                         characterBehaviour_NPC.behaviorGraphAgent.SetVariableValue<List<GameObject>>("HostileList", hostileList);
                     }
                     characterBehaviour_NPC.behaviorGraphAgent.Restart();
