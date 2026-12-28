@@ -2022,7 +2022,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 59fa0ecc29c986d4c8177409bd9ff84a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterBehaviour_Player
-  interactionOptions: []
   characterSlots:
     leftHandSlot: {fileID: 0}
     rightHandSlot: {fileID: 6464322324586329874}
@@ -2067,8 +2066,6 @@ MonoBehaviour:
   isSprinting: 0
   movementStanceIndex: 0
   rotationSpeed: 5
-  _state:
-    name: 
   interactionTarget: {fileID: 0}
   inCombatStance: 0
   followMaxDistance: 0
@@ -2077,7 +2074,7 @@ MonoBehaviour:
   groundMask:
     serializedVersion: 2
     m_Bits: 63
-  InteractableMask:
+  interactableMask:
     serializedVersion: 2
     m_Bits: 448
   rayDistance: 500

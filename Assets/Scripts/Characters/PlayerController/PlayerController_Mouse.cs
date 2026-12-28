@@ -28,35 +28,7 @@ public class PlayerController_Mouse : PlayerController
 
         if (Physics.Raycast(ray, out RaycastHit hit, InBehaviour.rayDistance, InBehaviour.groundMask, QueryTriggerInteraction.Ignore) && EventSystem.current && !EventSystem.current.IsPointerOverGameObject())
         {
-            if (hit.collider.TryGetComponent<InteractableObject>(out InteractableObject hitBehaviour))
-            {
-                GameManager.instance.hoverHighlight.transform.position = hit.point + Vector3.up * .1f;
-                // Mouse Pressed This Frame
-                if (lmbThisFrame)
-                {
-                    ExitOptions();
-                    if (NavMesh.SamplePosition(hit.point, out NavMeshHit navHit, InBehaviour.navMeshSampleDistance, InBehaviour.agent.areaMask))
-                    {
-                        GameManager.instance.destinationHighlight.transform.position = navHit.position + Vector3.up * .1f;
-                        if (InBehaviour._state != null)
-                        {
-                            InBehaviour.ChangeState(new CharacterState_Idle());
-                        }
-                        InBehaviour.ChangeState(new CharacterState_MoveTo(navHit.position, 0.1f, new CharacterState_Idle()));
-                    }
-                }
-                //// Mouse Is Pressing
-                //else if (Mouse.current.leftButton.isPressed)
-                //{
-                //    InBehaviour.agent.stoppingDistance = 0;
-                //    if (NavMesh.SamplePosition(hit.point, out NavMeshHit navHit, InBehaviour.navMeshSampleDistance, InBehaviour.agent.areaMask))
-                //    {
-                //        GameManager.instance.destinationHighlight.transform.position = navHit.position + Vector3.up * .1f;
-                //        InBehaviour.agent.SetDestination(navHit.position);
-                //    }
-                //}
-            }
-            else if (NavMesh.SamplePosition(hit.point, out NavMeshHit navHit, InBehaviour.navMeshSampleDistance, InBehaviour.agent.areaMask))
+            if (NavMesh.SamplePosition(hit.point, out NavMeshHit navHit, InBehaviour.navMeshSampleDistance, InBehaviour.agent.areaMask))
             {
                 if (lmbThisFrame)
                 {
@@ -74,16 +46,16 @@ public class PlayerController_Mouse : PlayerController
                 }
             }
         }
-        if (Physics.Raycast(ray, out hit, InBehaviour.rayDistance, InBehaviour.InteractableMask, QueryTriggerInteraction.Ignore))
-        {
-            if (hit.collider.TryGetComponent<InteractableObject>(out InteractableObject hitBehaviour))
-            {
-                // Here highlight the interactable object
 
+        if (Physics.Raycast(ray, out hit, InBehaviour.rayDistance, InBehaviour.interactableMask, QueryTriggerInteraction.Ignore))
+        {
+            InteractableObject interactableObject = hit.collider.GetComponentInParent<InteractableObject>();
+            if (interactableObject)
+            {
                 if (rmbThisFrame)
                 {
                     ExitOptions();
-                    EnterOptions(InBehaviour, hit, hitBehaviour);
+                    EnterOptions(InBehaviour, hit, interactableObject);
                 }
             }
         }

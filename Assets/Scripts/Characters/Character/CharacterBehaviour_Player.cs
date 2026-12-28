@@ -47,7 +47,7 @@ public class CharacterBehaviour_Player : CharacterBehaviour
 
     [Header("References")]
     public LayerMask groundMask;
-    public LayerMask InteractableMask;
+    public LayerMask interactableMask;
     public float rayDistance = 500f;
     public float navMeshSampleDistance = 2f;
 

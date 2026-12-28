@@ -1,6 +1,3 @@
-using System;
-
-[Serializable]
 public class CharacterState
 {
     public string name = "";
