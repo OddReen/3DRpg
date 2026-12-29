@@ -20,6 +20,8 @@ public class CharacterState_Eat : CharacterState
 
         InBehaviour.characterStats.Food(InBehaviour, foodAmount);
         GameObject.Destroy(target);
+
+        InBehaviour.ChangeState(new CharacterState_Idle());
     }
 
     public override void Update(CharacterBehaviour InBehaviour)

@@ -26,6 +26,15 @@ public class Wall_Door : Wall
         Initialize();
     }
 
+    public override List<CharacterState> GetInteractionOptions()
+    {
+        interactionOptions = new List<CharacterState>
+        {
+            new CharacterState_MoveToTarget(transform, 1.0f, new CharacterState_OpenDoor(this))
+        };
+        return interactionOptions;
+    }
+
     [Button]
     public void Initialize()
     {

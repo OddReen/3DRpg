@@ -89,6 +89,8 @@ MonoBehaviour:
   - {fileID: 7353200202797776280}
   cuttoutVisual:
   - {fileID: 1677069205226396022}
+  isHeightCuttout: 0
+  isWallCuttout: 0
 --- !u!23 &1677069205226396022 stripped
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: -7369906955297927147, guid: 71f32b8381a79d84c96fff597dc2e22b, type: 3}
