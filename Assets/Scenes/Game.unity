@@ -51429,6 +51429,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: CoinBag
       objectReference: {fileID: 0}
+    - target: {fileID: 7849106870793508419, guid: 36481b2e606f7d8429e0890a98c0413e, type: 3}
+      propertyPath: amount
+      value: 5
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
