@@ -158,6 +158,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Item_Weapon
   name: Sword
+  baseValue: 75
   movementStance: 2
   cutDamage: 25
   bluntDamage: 5

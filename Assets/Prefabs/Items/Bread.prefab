@@ -46,7 +46,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Item_Food
   name: Bread
-  foodPoints: 50
+  baseValue: 2
+  foodPoints: 25
 --- !u!1 &6734207707557948613
 GameObject:
   m_ObjectHideFlags: 0
