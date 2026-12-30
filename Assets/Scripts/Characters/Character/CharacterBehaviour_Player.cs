@@ -52,7 +52,7 @@ public class CharacterBehaviour_Player : CharacterBehaviour
     public float navMeshSampleDistance = 2f;
 
     [Header("Camera")]
-    public bool isThirdPerson = false;
+    public int controlerIndex = 0;
 
     [Header("ClickToMove")]
     public float lastTimeClicked = 0;
@@ -65,15 +65,13 @@ public class CharacterBehaviour_Player : CharacterBehaviour
 
     void Start()
     {
-        isThirdPerson = false;
         characterStats.healthUI = GameManager.instance.bloodUI;
         characterStats.staminaUI = GameManager.instance.staminaUI;
         characterStats.stressUI = GameManager.instance.stressUI;
         characterStats.restUI = GameManager.instance.restUI;
         characterStats.foodUI = GameManager.instance.foodUI;
 
-        ChangeController(new PlayerController_Mouse());
-        ChangeCamera(new CameraBehaviour_Orbit());
+        UpdateController();
     }
     void Update()
     {
@@ -82,6 +80,7 @@ public class CharacterBehaviour_Player : CharacterBehaviour
         {
             return;
         }
+        SwitchController();
         UpdateSprint();
         InitCombat();
         playerController?.Update(this);
@@ -151,17 +150,36 @@ public class CharacterBehaviour_Player : CharacterBehaviour
     {
         if (Keyboard.current.vKey.wasPressedThisFrame)
         {
-            if (isThirdPerson)
-            {
-                isThirdPerson = false;
+            controlerIndex++;
+            controlerIndex = controlerIndex % 3;
+            UpdateController();
+        }
+    }
+
+    private void UpdateController()
+    {
+        switch (controlerIndex)
+        {
+            // Walk With WASD and Player Orbit Camera
+            case 0:
                 ChangeController(new PlayerController_WASD());
-                ChangeCamera(new CameraBehaviour_Orbit());
-            }
-            else
-            {
-                isThirdPerson = true;
+                ChangeCamera(new CameraBehaviour_Orbit(false));
+                break;
+
+            // Walk With Mouse and Free Camera
+            case 1:
                 ChangeController(new PlayerController_Mouse());
-            }
+                ChangeCamera(new CameraBehaviour_Orbit(true));
+                break;
+
+            // Walk With Mouse and Player Orbit Camera
+            case 2:
+                ChangeController(new PlayerController_Mouse());
+                ChangeCamera(new CameraBehaviour_Orbit(false));
+                break;
+
+            default:
+                break;
         }
     }
 

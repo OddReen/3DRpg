@@ -27,11 +27,17 @@ public class CameraBehaviour_Orbit : CameraBehaviour
     public bool focusOnNavMesh;
 
     [Header("Movement")]
+    public bool canMove;
     public Vector2 smoothedInput;
     public Vector2 inputVelocity;
 
     public float currentMoveSpeed;
     public float speedVelocity;
+
+    public CameraBehaviour_Orbit(bool InCanMove)
+    {
+        canMove = InCanMove;
+    }
 
     public override void Enter(CharacterBehaviour_Player InBehaviour)
     {
@@ -99,6 +105,10 @@ public class CameraBehaviour_Orbit : CameraBehaviour
         HandleZoom(InBehaviour);
         Vector3 relativeOffset = (InBehaviour.transform.right * InBehaviour.cameraData.localOffset.x) + (InBehaviour.transform.up * InBehaviour.cameraData.localOffset.y) + (InBehaviour.transform.forward * InBehaviour.cameraData.localOffset.z);
         focusGroundPosition = InBehaviour.transform.position + relativeOffset;
+        if (canMove)
+        {
+            HandleMovement(InBehaviour);
+        }
     }
     public override void LateUpdate(CharacterBehaviour_Player InBehaviour)
     {
