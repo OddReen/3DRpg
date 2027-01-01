@@ -4,16 +4,13 @@ public abstract class Item : InteractableObject
 {
     [SerializeField] public string name = "";
     [SerializeField] public Sprite sprite;
-    private Collider collider;
-
+    [SerializeField] public int index;
     [SerializeField] public int baseValue;
+
+    public Collider collider;
 
     private void Awake()
     {
         collider = GetComponentInChildren<Collider>();
-    }
-    public virtual void GrabItem()
-    {
-
     }
 }

@@ -18,10 +18,12 @@ public class GameManager : MonoBehaviour
     [SerializeField] public GameObject interactionOptionsUI;
 
     [Header("Inventory")]
+    public int height;
+    public int width;
     [SerializeField] public GameObject inventoryUI;
-    [SerializeField] public GridLayout inventoryGridLayoutUI;
+    [SerializeField] public GridLayoutGroup inventoryGridLayoutUI;
     [SerializeField] public List<GameObject> inventorySlots;
-    [SerializeField] public List<GameObject> inventoryItemsUI;
+    [SerializeField] public List<GameObject> storedItemsUI;
 
     [Header("UI")]
     [SerializeField] public Image bloodUI;
@@ -61,26 +63,27 @@ public class GameManager : MonoBehaviour
         WallCuttout();
         FloorCuttout();
         TimeScaleController();
+        
         InventoryController();
         InventoryHandler();
     }
 
     public void InventoryAdd(CharacterBehaviour InBehaviour, Item InItem)
     {
-        InBehaviour.inventory.items.Add(InItem);
-        for (int i = 0; i < InBehaviour.inventory.items.Count; i++)
+        for (int i = 0; i < inventorySlots.Count; i++)
         {
-            if (InBehaviour.inventory.items[i].Equals(InItem))
+            if (!InBehaviour.inventory.items[i])
             {
+                InBehaviour.inventory.items[i] = InItem;
 
+                GameObject gameobject = Instantiate(new GameObject());
+                gameObject.transform.SetParent(inventorySlots[i].transform, false);
+                gameObject.transform.position = Vector3.zero;
+                gameObject.AddComponent<Image>().sprite = InItem.sprite;
+                storedItemsUI.Add(gameObject);
+                return;
             }
         }
-
-        GameObject gameObject = new GameObject();
-        gameObject.transform.SetParent(inventoryGridLayoutUI.transform, false);
-        gameObject.transform.localPosition = Vector3.zero;
-        gameObject.AddComponent<Image>().sprite = InItem.sprite;
-        inventoryItemsUI.Add(gameObject);
     }
     public void InventoryRemove()
     {
