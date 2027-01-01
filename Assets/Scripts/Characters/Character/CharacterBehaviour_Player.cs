@@ -63,6 +63,8 @@ public class CharacterBehaviour_Player : CharacterBehaviour
     [SerializeField] public GameObject socialOptionsFrontPanel;
     [SerializeField] public GameObject socialOptionPref;
 
+    public Vector3 animationVelocity;
+
     void Start()
     {
         characterStats.bloodUI = GameManager.instance.bloodUI;
@@ -83,10 +85,11 @@ public class CharacterBehaviour_Player : CharacterBehaviour
         SwitchController();
         UpdateSprint();
         InitCombat();
+        animationVelocity = agent.velocity;
         playerController?.Update(this);
         cameraBehaviour?.Update(this);
         _state?.Update(this);
-        ApplyAnimation(agent.velocity);
+        ApplyAnimation(animationVelocity);
     }
 
     private void UpdateSprint()

@@ -14,7 +14,7 @@ public class CharacterState_StoreItem : CharacterState
     public override void Enter(CharacterBehaviour InBehaviour)
     {
         base.Enter(InBehaviour);
-        InBehaviour.inventory.items.Add(item);
+        GameManager.instance.InventoryAdd(InBehaviour, item);
         item.gameObject.SetActive(false);
         InBehaviour.ChangeState(new CharacterState_Idle());
     }

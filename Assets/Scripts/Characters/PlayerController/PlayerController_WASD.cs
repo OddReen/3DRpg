@@ -65,7 +65,7 @@ public class PlayerController_WASD : PlayerController
         agent.Move(velocity * Time.deltaTime);
 
         InBehaviour.RotateToMoveDirectionSmoothed(direction);
-        InBehaviour.ApplyAnimation(agent.velocity);
+        InBehaviour.animationVelocity = velocity;
     }
 
     public override void Exit(CharacterBehaviour_Player InBehaviour)

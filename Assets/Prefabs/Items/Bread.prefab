@@ -46,6 +46,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Item_Food
   name: Bread
+  sprite: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
   baseValue: 2
   foodPoints: 25
 --- !u!1 &6734207707557948613

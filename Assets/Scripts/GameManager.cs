@@ -1,7 +1,5 @@
 using System.Collections.Generic;
-using System.Linq;
-using Unity.AppUI.UI;
-using Unity.VisualScripting;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -18,13 +16,21 @@ public class GameManager : MonoBehaviour
     [SerializeField] public GameObject hoverHighlight;
     [SerializeField] public GameObject rotationHighlight;
     [SerializeField] public GameObject interactionOptionsUI;
+
+    [Header("Inventory")]
     [SerializeField] public GameObject inventoryUI;
+    [SerializeField] public GridLayout inventoryGridLayoutUI;
+    [SerializeField] public List<GameObject> inventorySlots;
+    [SerializeField] public List<GameObject> inventoryItemsUI;
+
+    [Header("UI")]
     [SerializeField] public Image bloodUI;
     [SerializeField] public Image staminaUI;
     [SerializeField] public Image restUI;
     [SerializeField] public Image foodUI;
     [SerializeField] public Image stressUI;
 
+    [Header("World Objects")]
     [SerializeField] public List<CharacterBehaviour> npcs = new List<CharacterBehaviour>();
     [SerializeField] public List<Wall> walls = new List<Wall>();
     [SerializeField] public List<Floor> floors = new List<Floor>();
@@ -34,6 +40,8 @@ public class GameManager : MonoBehaviour
     public GameObject camera;
 
     [SerializeField, Range(-1.0f, 1.0f)] float cuttoutThreshold;
+
+    public bool isInventoryOpen = false;
 
     private void Awake()
     {
@@ -53,6 +61,46 @@ public class GameManager : MonoBehaviour
         WallCuttout();
         FloorCuttout();
         TimeScaleController();
+        InventoryController();
+        InventoryHandler();
+    }
+
+    public void InventoryAdd(CharacterBehaviour InBehaviour, Item InItem)
+    {
+        InBehaviour.inventory.items.Add(InItem);
+        for (int i = 0; i < InBehaviour.inventory.items.Count; i++)
+        {
+            if (InBehaviour.inventory.items[i].Equals(InItem))
+            {
+
+            }
+        }
+
+        GameObject gameObject = new GameObject();
+        gameObject.transform.SetParent(inventoryGridLayoutUI.transform, false);
+        gameObject.transform.localPosition = Vector3.zero;
+        gameObject.AddComponent<Image>().sprite = InItem.sprite;
+        inventoryItemsUI.Add(gameObject);
+    }
+    public void InventoryRemove()
+    {
+
+    }
+    private void InventoryHandler()
+    {
+        if (isInventoryOpen)
+        {
+
+        }
+    }
+
+    private void InventoryController()
+    {
+        if (Keyboard.current.tabKey.wasPressedThisFrame)
+        {
+            isInventoryOpen = !isInventoryOpen;
+            inventoryUI.SetActive(isInventoryOpen);
+        }
     }
 
     private void WallCuttout()
@@ -76,7 +124,6 @@ public class GameManager : MonoBehaviour
             wall.GetComponent<Wall>().SetVisual(cuttout, enableWall);
         }
     }
-
     private void FloorCuttout()
     {
         foreach (var floor in floors)

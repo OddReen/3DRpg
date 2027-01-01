@@ -51,6 +51,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Item_Coin
   name: Coin
+  sprite: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
   baseValue: 1
   amount: 1
 --- !u!1001 &242982894852182905
