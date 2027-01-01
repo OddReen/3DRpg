@@ -56,6 +56,7 @@ MonoBehaviour:
   inventory:
     rightWeapon: {fileID: 0}
     items: []
+    maxItems: 81
   characterStats:
     name: 
     isDead: 0
@@ -78,6 +79,7 @@ MonoBehaviour:
     charisma: 0
     bodyData: {fileID: 11400000, guid: cbd512fe05710ad4294e6ed36b0d938e, type: 2}
     healthUI: {fileID: 0}
+    bloodUI: {fileID: 0}
     staminaUI: {fileID: 0}
     restUI: {fileID: 0}
     foodUI: {fileID: 0}
@@ -106,7 +108,7 @@ MonoBehaviour:
     m_Bits: 448
   rayDistance: 500
   navMeshSampleDistance: 2
-  isThirdPerson: 0
+  controlerIndex: 0
   lastTimeClicked: 0
   doubleClickTimer: 0.25
   cameraData:
@@ -134,6 +136,7 @@ MonoBehaviour:
   socialOptions: {fileID: 0}
   socialOptionsFrontPanel: {fileID: 0}
   socialOptionPref: {fileID: 5382918695979975162, guid: 2b554170d0cd6874399cff4cbc61e93d, type: 3}
+  animationVelocity: {x: 0, y: 0, z: 0}
 --- !u!195 &2194764357359956335
 NavMeshAgent:
   m_ObjectHideFlags: 0

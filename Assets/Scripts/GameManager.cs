@@ -18,9 +18,10 @@ public class GameManager : MonoBehaviour
     [SerializeField] public GameObject interactionOptionsUI;
 
     [Header("Inventory")]
-    public int height;
-    public int width;
+    public int slotAmount;
     [SerializeField] public GameObject inventoryUI;
+    [SerializeField] public Sprite slotSprite;
+    [SerializeField] public Color slotSpriteColor;
     [SerializeField] public GridLayoutGroup inventoryGridLayoutUI;
     [SerializeField] public List<GameObject> inventorySlots;
     [SerializeField] public List<GameObject> storedItemsUI;
@@ -56,6 +57,21 @@ public class GameManager : MonoBehaviour
         walls.AddRange(FindObjectsByType<Wall>(FindObjectsSortMode.None));
         floors.AddRange(FindObjectsByType<Floor>(FindObjectsSortMode.None));
         chairs.AddRange(FindObjectsByType<Interactable_Chair>(FindObjectsSortMode.None));
+
+        for (int i = 0; i < slotAmount; i++)
+        {
+            GameObject newSlot = new GameObject();
+            inventorySlots.Add(newSlot);
+
+            InventorySlot newInventorySlot = newSlot.AddComponent<InventorySlot>();
+            newInventorySlot.index = i;
+
+            Image newImage = newSlot.AddComponent<Image>();
+            newImage.sprite = slotSprite;
+            newImage.color = slotSpriteColor;
+
+            newSlot.transform.SetParent(inventoryGridLayoutUI.transform);
+        }
     }
 
     private void Update()
@@ -76,11 +92,22 @@ public class GameManager : MonoBehaviour
             {
                 InBehaviour.inventory.items[i] = InItem;
 
-                GameObject gameobject = Instantiate(new GameObject());
-                gameObject.transform.SetParent(inventorySlots[i].transform, false);
-                gameObject.transform.position = Vector3.zero;
-                gameObject.AddComponent<Image>().sprite = InItem.sprite;
-                storedItemsUI.Add(gameObject);
+                GameObject newItemUI = new GameObject();
+                newItemUI.transform.SetParent(inventorySlots[i].transform, false);
+                newItemUI.transform.localPosition = Vector3.zero;
+
+                Image newImage = newItemUI.AddComponent<Image>();
+                newImage.sprite = InItem.sprite;
+
+                GameObject newTextUI = new GameObject();
+                newTextUI.transform.SetParent(newItemUI.transform);
+
+                TextMeshProUGUI text = newTextUI.AddComponent<TextMeshProUGUI>();
+                text.transform.localPosition = Vector3.zero;
+                text.alignment = TextAlignmentOptions.Center;
+                text.text = InItem.name;
+
+                storedItemsUI.Add(newItemUI);
                 return;
             }
         }

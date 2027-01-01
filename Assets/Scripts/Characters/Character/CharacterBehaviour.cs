@@ -12,6 +12,13 @@ public class Inventory
     [SerializeField] public Item rightWeapon;
 
     [SerializeField] public List<Item> items;
+    [SerializeField] public int maxItems;
+
+    public void Init()
+    {
+        while (items.Count < maxItems)
+            items.Add(null);
+    }
 }
 [Serializable] public class CharacterSlots
 {
@@ -191,6 +198,7 @@ public abstract class CharacterBehaviour : InteractableObject
         agent = GetComponent<NavMeshAgent>();
         behaviorGraphAgent = GetComponent<BehaviorGraphAgent>();
         characterStats.Init(this);
+        inventory.Init();
     }
     public void Update()
     {

@@ -26,7 +26,12 @@ public class PlayerController_Mouse : PlayerController
         bool lmbThisFrame = Mouse.current.leftButton.wasPressedThisFrame;
         bool rmbThisFrame = Mouse.current.rightButton.wasPressedThisFrame;
 
-        if (Physics.Raycast(ray, out RaycastHit hit, InBehaviour.rayDistance, InBehaviour.groundMask, QueryTriggerInteraction.Ignore) && EventSystem.current && !EventSystem.current.IsPointerOverGameObject())
+        if (EventSystem.current && EventSystem.current.IsPointerOverGameObject())
+        {
+            return;
+        }
+
+        if (Physics.Raycast(ray, out RaycastHit hit, InBehaviour.rayDistance, InBehaviour.groundMask, QueryTriggerInteraction.Ignore))
         {
             if (NavMesh.SamplePosition(hit.point, out NavMeshHit navHit, InBehaviour.navMeshSampleDistance, InBehaviour.agent.areaMask))
             {
