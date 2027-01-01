@@ -134,9 +134,6 @@ public class CameraBehaviour_Orbit : CameraBehaviour
     public override void Exit(CharacterBehaviour_Player InBehaviour)
     {
         base.Exit(InBehaviour);
-
-        Object.Destroy(_cinemachineFollow);
-        Object.Destroy(_cinemachineRotationComposer);
     }
 
     public virtual void HandleOrbit(CharacterBehaviour_Player InBehaviour)

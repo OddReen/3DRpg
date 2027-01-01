@@ -22,6 +22,12 @@ public class PlayerController_WASD : PlayerController
             movementCamera = Camera.main.transform;
 
         agent.updateRotation = true;
+
+        InBehaviour.ChangeState(new CharacterState_Idle());
+        if (agent.isOnNavMesh)
+            agent.ResetPath();
+
+        InBehaviour.PlayMovementStance();
     }
 
     public override void Update(CharacterBehaviour_Player InBehaviour)
@@ -36,10 +42,14 @@ public class PlayerController_WASD : PlayerController
         if (Keyboard.current.dKey.isPressed) input.x += 1;
         if (Keyboard.current.aKey.isPressed) input.x -= 1;
 
+        if (input.sqrMagnitude < 0.01f)
+            return;
+
         InBehaviour.isSprinting = Keyboard.current.shiftKey.isPressed;
 
         if (input.sqrMagnitude > 1f)
             input.Normalize();
+
 
         Vector3 forward = movementCamera != null ? movementCamera.forward : InBehaviour.transform.forward;
         forward.y = 0f;
@@ -55,7 +65,7 @@ public class PlayerController_WASD : PlayerController
         agent.Move(velocity * Time.deltaTime);
 
         InBehaviour.RotateToMoveDirectionSmoothed(direction);
-        InBehaviour.ApplyAnimation(velocity);
+        InBehaviour.ApplyAnimation(agent.velocity);
     }
 
     public override void Exit(CharacterBehaviour_Player InBehaviour)
