@@ -64,6 +64,7 @@ public class Inventory
 
     [Header("References")]
     [SerializeField] public Image healthUI;
+    [SerializeField] public Image bloodUI;
     [SerializeField] public Image staminaUI;
     [SerializeField] public Image restUI;
     [SerializeField] public Image foodUI;
@@ -90,9 +91,9 @@ public class Inventory
             return;
         }
         currentBlood += amount;
-        if (healthUI)
+        if (bloodUI)
         {
-            healthUI.fillAmount = currentBlood / maxBlood;
+            bloodUI.fillAmount = currentBlood / maxBlood;
         }
         if (currentBlood <= 0.0f)
         {

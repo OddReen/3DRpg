@@ -109,7 +109,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4ac982ce5fa17e5489e8ffac94afd132, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Floor
-  interactionOptions: []
   visual:
   - {fileID: 6072365919789623916}
   collider: {fileID: 2746168387398100614}

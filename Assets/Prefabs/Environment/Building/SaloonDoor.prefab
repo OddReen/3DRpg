@@ -246,6 +246,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -8068073526183931155, guid: b2fc7379423d2774891e909c90d3282d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1727227730952200845}
+    - targetCorrespondingSourceObject: {fileID: 5092708244707826562, guid: b2fc7379423d2774891e909c90d3282d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8883379422049929113}
   m_SourcePrefab: {fileID: 100100000, guid: b2fc7379423d2774891e909c90d3282d, type: 3}
 --- !u!23 &89392246438649526 stripped
 MeshRenderer:
@@ -304,6 +307,31 @@ NavMeshObstacle:
   m_CarveOnlyStationary: 0
   m_Center: {x: -0.011000001, y: 0, z: 0.012}
   m_TimeToStationary: 0.5
+--- !u!1 &5412089566197053671 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5092708244707826562, guid: b2fc7379423d2774891e909c90d3282d, type: 3}
+  m_PrefabInstance: {fileID: 988388264191107941}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8883379422049929113
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5412089566197053671}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e3fdca004f2d45fe8abbed571a8abd5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshModifier
+  m_SerializedVersion: 0
+  m_OverrideArea: 0
+  m_Area: 0
+  m_OverrideGenerateLinks: 0
+  m_GenerateLinks: 0
+  m_IgnoreFromBuild: 1
+  m_ApplyToChildren: 1
+  m_AffectedAgents: ffffffff
 --- !u!23 &5839197849680346137 stripped
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 6683212527568772988, guid: b2fc7379423d2774891e909c90d3282d, type: 3}

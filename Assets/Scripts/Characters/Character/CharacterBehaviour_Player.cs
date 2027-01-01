@@ -65,7 +65,7 @@ public class CharacterBehaviour_Player : CharacterBehaviour
 
     void Start()
     {
-        characterStats.healthUI = GameManager.instance.bloodUI;
+        characterStats.bloodUI = GameManager.instance.bloodUI;
         characterStats.staminaUI = GameManager.instance.staminaUI;
         characterStats.stressUI = GameManager.instance.stressUI;
         characterStats.restUI = GameManager.instance.restUI;
@@ -162,7 +162,7 @@ public class CharacterBehaviour_Player : CharacterBehaviour
         {
             // Walk With WASD and Player Orbit Camera
             case 0:
-                ChangeController(new PlayerController_WASD());
+                ChangeController(new PlayerController_Mouse());
                 ChangeCamera(new CameraBehaviour_Orbit(false));
                 break;
 
@@ -174,7 +174,7 @@ public class CharacterBehaviour_Player : CharacterBehaviour
 
             // Walk With Mouse and Player Orbit Camera
             case 2:
-                ChangeController(new PlayerController_Mouse());
+                ChangeController(new PlayerController_WASD());
                 ChangeCamera(new CameraBehaviour_Orbit(false));
                 break;
 

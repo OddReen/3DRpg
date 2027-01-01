@@ -1011,7 +1011,8 @@ MonoBehaviour:
     agility: 0
     charisma: 0
     bodyData: {fileID: 0}
-    healthUI: {fileID: 3400518947431884176}
+    healthUI: {fileID: 1844128171450384320}
+    bloodUI: {fileID: 3400518947431884176}
     staminaUI: {fileID: 342077826665147533}
     restUI: {fileID: 0}
     foodUI: {fileID: 0}

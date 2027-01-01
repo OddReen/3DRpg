@@ -7851,14 +7851,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 354279414}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1234088045}
-  - {fileID: 1659526134}
-  m_Father: {fileID: 625073160}
+  m_Children: []
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &354279416
 MonoBehaviour:
@@ -7874,7 +7872,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshSurface
   m_SerializedVersion: 0
   m_AgentTypeID: 0
-  m_CollectObjects: 2
+  m_CollectObjects: 0
   m_Size: {x: 10, y: 10, z: 10}
   m_Center: {x: 0, y: 2, z: 0}
   m_LayerMask:
@@ -10424,7 +10422,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 134292935}
 --- !u!33 &465467181
@@ -16859,7 +16857,8 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 890056364}
-  - {fileID: 354279415}
+  - {fileID: 1234088045}
+  - {fileID: 1659526134}
   - {fileID: 428169806}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -31268,7 +31267,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 354279415}
+  m_Father: {fileID: 625073160}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1237375161
 GameObject:
@@ -35926,6 +35925,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1291135606}
     m_Modifications:
+    - target: {fileID: -3577533070274409196, guid: d1bd7af3815bc9147afaf47b123fe412, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1799157781348212123, guid: d1bd7af3815bc9147afaf47b123fe412, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
@@ -40528,7 +40531,7 @@ Transform:
   - {fileID: 1037481466}
   - {fileID: 697890050}
   - {fileID: 465467185}
-  m_Father: {fileID: 354279415}
+  m_Father: {fileID: 625073160}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1659859480
 PrefabInstance:
@@ -51722,6 +51725,7 @@ SceneRoots:
   - {fileID: 1252047733}
   - {fileID: 1745294872}
   - {fileID: 1830320386}
+  - {fileID: 354279415}
   - {fileID: 625073160}
   - {fileID: 5198029293258239604}
   - {fileID: 3610244960664357789}

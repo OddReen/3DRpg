@@ -16,6 +16,7 @@ public partial class Action_Die : Action
         if (Self.Value is CharacterBehaviour_NPC characterBehaviour_NPC)
         {
             characterBehaviour_NPC.behaviorGraphAgent.enabled = false;
+            characterBehaviour_NPC.characterStats.healthUI.gameObject.SetActive(false);
         }
         return Status.Running;
     }

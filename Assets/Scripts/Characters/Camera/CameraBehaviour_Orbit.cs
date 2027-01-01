@@ -103,11 +103,14 @@ public class CameraBehaviour_Orbit : CameraBehaviour
         base.Update(InBehaviour);
         HandleOrbit(InBehaviour);
         HandleZoom(InBehaviour);
-        Vector3 relativeOffset = (InBehaviour.transform.right * InBehaviour.cameraData.localOffset.x) + (InBehaviour.transform.up * InBehaviour.cameraData.localOffset.y) + (InBehaviour.transform.forward * InBehaviour.cameraData.localOffset.z);
-        focusGroundPosition = InBehaviour.transform.position + relativeOffset;
         if (canMove)
         {
             HandleMovement(InBehaviour);
+        }
+        else
+        {
+            Vector3 relativeOffset = (InBehaviour.transform.right * InBehaviour.cameraData.localOffset.x) + (InBehaviour.transform.up * InBehaviour.cameraData.localOffset.y) + (InBehaviour.transform.forward * InBehaviour.cameraData.localOffset.z);
+            focusGroundPosition = InBehaviour.transform.position + relativeOffset;
         }
     }
     public override void LateUpdate(CharacterBehaviour_Player InBehaviour)

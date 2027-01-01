@@ -67,6 +67,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: fdd4adc5f5db7fe47a5d24f886cbb60b, type: 3}
       insertIndex: -1
       addedObject: {fileID: 3995481020785043981}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: fdd4adc5f5db7fe47a5d24f886cbb60b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -1736279491170012469}
   m_SourcePrefab: {fileID: 100100000, guid: fdd4adc5f5db7fe47a5d24f886cbb60b, type: 3}
 --- !u!23 &4433889142293354375 stripped
 MeshRenderer:
@@ -99,3 +102,25 @@ MonoBehaviour:
   - {fileID: 4433889142293354375}
   cuttoutVisual:
   - {fileID: 5532007488528331625}
+  isHeightCuttout: 0
+  isWallCuttout: 0
+--- !u!114 &-1736279491170012469
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6466077225317588525}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e3fdca004f2d45fe8abbed571a8abd5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshModifier
+  m_SerializedVersion: 0
+  m_OverrideArea: 1
+  m_Area: 1
+  m_OverrideGenerateLinks: 0
+  m_GenerateLinks: 0
+  m_IgnoreFromBuild: 0
+  m_ApplyToChildren: 1
+  m_AffectedAgents: ffffffff
